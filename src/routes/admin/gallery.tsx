@@ -10,12 +10,29 @@ import { supabase } from "@/integrations/supabase/client";
 
 const CATEGORIES = ["Weddings", "Conferences", "Corporate Events", "Graduations", "VIP Events", "Funerals", "Brand Activations"];
 type Draft = { category: string; caption: string; alt_text: string; event_title: string; event_description: string; services: string };
-type GalleryRow = { id: string; category: string; image_url: string; caption: string | null; alt_text?: string | null; event_title?: string | null; event_description?: string | null; services_demonstrated?: string[] | null };
+type GalleryRow = { id: string; category: string; image_url: string; caption: string | null; alt_text?: string | null; event_title?: string | null; event_description?: string | null; services_demonstrated?: string[] | null; similarity_review?: boolean };
 
 export const Route = createFileRoute("/admin/gallery")({
   head: () => ({ meta: [{ name: "robots", content: "noindex,nofollow" }, { title: "Gallery — Admin — Smart Ushering" }] }),
   component: Page,
 });
+
+async function computeVisualHash(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = 8; canvas.height = 8;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) throw new Error("Could not analyse this image");
+    context.drawImage(bitmap, 0, 0, 8, 8);
+    const pixels = context.getImageData(0, 0, 8, 8).data;
+    const grey: number[] = [];
+    for (let i = 0; i < pixels.length; i += 4) grey.push((pixels[i] * 299 + pixels[i + 1] * 587 + pixels[i + 2] * 114) / 1000);
+    const average = grey.reduce((sum, value) => sum + value, 0) / grey.length;
+    const binary = grey.map((value) => value >= average ? "1" : "0").join("");
+    return BigInt("0b" + binary).toString(16).padStart(16, "0");
+  } finally { bitmap.close(); }
+}
 
 function toDraft(img: GalleryRow): Draft {
   return {
@@ -57,6 +74,7 @@ function Page() {
     try {
       const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
       const fileHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+      const visualHash = await computeVisualHash(file);
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
       const path = `${fileHash}-${safeName}`;
       const { error: upErr } = await supabase.storage.from("gallery").upload(path, file);
@@ -65,7 +83,7 @@ function Page() {
       const { data: signed, error: signedError } = await supabase.storage.from("gallery").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
       if (signedError || !signed) throw signedError ?? new Error("Failed to get image URL");
       await add({ data: {
-        token, category: form.category, image_url: signed.signedUrl, file_hash: fileHash,
+        token, category: form.category, image_url: signed.signedUrl, file_hash: fileHash, visual_hash: visualHash,
         caption: form.caption || undefined, alt_text: form.alt_text || undefined,
         event_title: form.event_title || undefined, event_description: form.event_description || undefined,
         services_demonstrated: form.services.split(",").map((s) => s.trim()).filter(Boolean),
