@@ -27,6 +27,7 @@ export const Route = createFileRoute("/guides")({
       { property: "og:title", content: "Event Planning Guides — Smart Ushering Kenya" },
       { property: "og:description", content: "Free planning guides from Nairobi's ushering experts — usher counts, checklists and event day timelines." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/guides` },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/guides` }],
