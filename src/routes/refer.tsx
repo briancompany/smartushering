@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Gift, Percent, MessageCircle, CalendarCheck, PartyPopper } from "lucide-react";
 import { PublicLayout } from "@/components/PublicLayout";
@@ -6,6 +7,7 @@ import { WHATSAPP_URL } from "@/components/WhatsAppButton";
 export const Route = createFileRoute("/refer")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex,follow" },
       { title: "Refer & Earn — Smart Ushering Kenya" },
       { name: "description", content: "Refer a friend to Smart Ushering and get 5% off your next booking. Share your referral code and earn every time they book." },
       { property: "og:title", content: "Refer & Earn — Smart Ushering Kenya" },
@@ -13,7 +15,7 @@ export const Route = createFileRoute("/refer")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://smartushering.lovable.app/refer" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/refer` }],
   }),
   component: Page,
 });
