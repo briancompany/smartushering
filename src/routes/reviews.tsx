@@ -10,7 +10,6 @@ import { listApprovedReviews, submitReview } from "@/lib/reviews.functions";
 export const Route = createFileRoute("/reviews")({
   head: () => ({
     meta: [
-      { name: "robots", content: "noindex,follow" },
       { title: "Customer Reviews — Smart Ushering Nairobi" },
       { name: "description", content: "Read genuine reviews from Smart Ushering clients across Kenya and share your own experience with our professional event ushers." },
       { property: "og:title", content: "Customer Reviews — Smart Ushering" },
@@ -19,6 +18,7 @@ export const Route = createFileRoute("/reviews")({
       { property: "og:url", content: `${SITE_URL}/reviews` },
     { name: "twitter:card", content: "summary" },
   ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/reviews` }],
   }),
   component: Page,
 });
