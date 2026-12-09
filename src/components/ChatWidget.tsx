@@ -81,7 +81,7 @@ export function ChatWidget() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="Live chat"
-        className="fixed bottom-5 left-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-navy text-gold shadow-luxury transition-transform hover:scale-105"
+        className="fixed bottom-24 left-5 z-50 md:bottom-5 grid h-14 w-14 place-items-center rounded-full bg-navy text-gold shadow-luxury transition-transform hover:scale-105"
       >
         {open ? <X className="h-6 w-6" /> : <MessageSquare className="h-6 w-6" />}
       </button>
