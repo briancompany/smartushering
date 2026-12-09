@@ -6,7 +6,8 @@ import { AdminLayout, useAdminToken } from "@/components/AdminLayout";
 import { adminGetDashboard } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/admin/")({
-  head: () => ({ meta: [{ title: "Admin Dashboard — Smart Ushering" },
+  head: () => ({ meta: [
+    { name: "robots", content: "noindex,nofollow" },{ title: "Admin Dashboard — Smart Ushering" },
     { name: "description", content: "Manage admin dashboard for Smart Ushering." },
     { property: "og:title", content: "Admin Dashboard — Smart Ushering" },
     { property: "og:description", content: "Manage admin dashboard for Smart Ushering." },

@@ -1,31 +1,60 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createPublicClient } from "@/lib/public-client.server";
+import { SITE_URL } from "@/lib/site-config";
 
-const BASE_URL = "https://smartushering.lovable.app";
+const STATIC_PATHS = [
+  "/",
+  "/services",
+  "/pricing",
+  "/book",
+  "/gallery",
+  "/reviews",
+  "/guides",
+  "/faq",
+  "/contact",
+];
+
+const xmlEscape = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const paths = ["/", "/services", "/pricing", "/book", "/gallery", "/reviews", "/guides", "/refer", "/track", "/faq", "/contact", "/concerns"];
-        const locs = paths.map((p) => `  <url><loc>${BASE_URL}${p}</loc><changefreq>weekly</changefreq></url>`);
+        const urls = new Set(STATIC_PATHS.map((path) => `${SITE_URL}${path}`));
 
-        // Published planning guides get their own shareable entries.
         try {
           const supabase = createPublicClient();
-          const { data } = await supabase.from("articles").select("slug").eq("is_published", true).order("published_at", { ascending: false }).limit(100);
-          for (const a of data ?? []) locs.push(`  <url><loc>${BASE_URL}/guides/${a.slug}</loc><changefreq>monthly</changefreq></url>`);
+          const { data, error } = await supabase
+            .from("articles")
+            .select("slug")
+            .eq("is_published", true)
+            .order("published_at", { ascending: false })
+            .limit(100);
+
+          if (!error) {
+            for (const article of data ?? []) {
+              if (article.slug) urls.add(`${SITE_URL}/guides/${encodeURIComponent(article.slug)}`);
+            }
+          }
         } catch {
-          // Sitemap still serves the static pages if guides are temporarily unavailable.
+          // Keep static URLs available if the guides table is temporarily unavailable.
         }
 
+        const locs = [...urls].map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`);
         const xml = [
-          `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           ...locs,
-          `</urlset>`,
+          "</urlset>",
         ].join("\n");
-        return new Response(xml, { headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" } });
+
+        return new Response(xml, {
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
+        });
       },
     },
   },

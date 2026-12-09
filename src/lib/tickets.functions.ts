@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
@@ -200,8 +201,8 @@ export const adminGenerateTicketPassword = createServerFn({ method: "POST" })
       reset_token_expires_at: expiresAt,
       reset_used_at: null,
     }).eq("id", data.id);
-    const origin = data.origin || "https://smartushering.lovable.app";
-    const resetUrl = `${origin}/reset-password?token=${resetToken}`;
+    // Account recovery links always use the production canonical host.
+    const resetUrl = `${SITE_URL}/reset-password?token=${resetToken}`;
     await logAudit({ actor: admin.username, action: "ticket.temp_password", entity: "admin_user", entity_id: acct.id, diff: { ticket_id: data.id, expires_at: expiresAt } });
     return {
       ok: true,

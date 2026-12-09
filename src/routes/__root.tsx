@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -64,6 +65,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Smart Ushering — Professional Ushering Services in Kenya" },
       { property: "og:description", content: "Premium ushering, guest management and event support across Kenya. 30+ trained professionals for weddings, corporate events and VIP functions." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
       { property: "og:locale", content: "en_KE" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Smart Ushering — Professional Ushering Services in Kenya" },
@@ -84,6 +86,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
+          "@id": `${SITE_URL}/#business`,
+          url: SITE_URL,
           name: "Smart Ushering",
           image: "/og-image.jpg",
           telephone: "+254112836281",

@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -7,13 +8,15 @@ import { clientTrackBooking } from "@/lib/phase3.functions";
 
 export const Route = createFileRoute("/track")({
   head: () => ({ meta: [
+      { name: "robots", content: "noindex,follow" },
     { title: "Track your booking — Smart Ushering" },
     { name: "description", content: "Check the live status of your event booking with your reference number." },
     { property: "og:title", content: "Track your booking — Smart Ushering" },
     { property: "og:description", content: "Check the live status of your event booking with your reference number." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/track` },
     { name: "twitter:card", content: "summary" },
-  ] }),
+    ], links: [{ rel: "canonical", href: `${SITE_URL}/track` }] }),
   component: Page,
 });
 

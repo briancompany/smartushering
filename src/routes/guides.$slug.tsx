@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { ArrowLeft, CalendarDays, User } from "lucide-react";
@@ -33,9 +34,10 @@ export const Route = createFileRoute("/guides/$slug")({
       { property: "og:title", content: loaderData ? `${loaderData.title} — Smart Ushering` : "Guide — Smart Ushering" },
       { property: "og:description", content: loaderData?.excerpt ?? "Event planning guides from Smart Ushering Kenya." },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: loaderData ? `${SITE_URL}/guides/${loaderData.slug}` : SITE_URL },
       { name: "twitter:card", content: "summary" },
     ],
-    links: loaderData ? [{ rel: "canonical", href: `https://smartushering.lovable.app/guides/${loaderData.slug}` }] : [],
+    links: loaderData ? [{ rel: "canonical", href: `${SITE_URL}/guides/${loaderData.slug}` }] : [],
   }),
   loader: ({ params, context }) => context.queryClient.ensureQueryData(guideQuery(params.slug)),
   component: Page,

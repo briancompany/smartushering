@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -33,7 +34,7 @@ type WhatsappPayload = {
 };
 
 function buildInviteMessage(p: WhatsappPayload) {
-  const portal = typeof window !== "undefined" ? window.location.origin : "https://smartushering.lovable.app";
+  const portal = SITE_URL;
   const pwLine = p.password ? `🔑 Temporary Password: ${p.password}\n` : "";
   return `Hello ${p.full_name} (@${p.username}) 👋, welcome to the Smart Ushering team!
 

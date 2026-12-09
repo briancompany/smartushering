@@ -8,6 +8,7 @@ import { setSession } from "@/lib/auth-client";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({ meta: [
+    { name: "robots", content: "noindex,nofollow" },
     { title: "Admin Sign In — Smart Ushering" },
     { name: "description", content: "Secure sign in for Smart Ushering administrators and staff." },
     { property: "og:title", content: "Admin Sign In — Smart Ushering" },

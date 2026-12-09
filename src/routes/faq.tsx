@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { PublicLayout } from "@/components/PublicLayout";
@@ -14,8 +15,9 @@ export const Route = createFileRoute("/faq")({
     { property: "og:title", content: "FAQ — Smart Ushering Kenya" },
     { property: "og:description", content: "Answers to common questions about our ushering services." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/faq` },
     { name: "twitter:card", content: "summary" },
-  ], links: [{ rel: "canonical", href: "https://smartushering.lovable.app/faq" }] }),
+  ], links: [{ rel: "canonical", href: `${SITE_URL}/faq` }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
   component: Page,
   errorComponent: ({ error }) => <div className="p-8">{error instanceof Error ? error.message : String(error)}</div>,

@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { Users, MapPin, Building2, ShieldCheck, ArrowRight, Star } from "lucide-react";
@@ -25,9 +26,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Smart Ushering — Premium Event Ushering in Kenya" },
       { property: "og:description", content: "Every Guest Matters. Every Event Counts." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
     { name: "twitter:card", content: "summary" },
   ],
-    links: [{ rel: "canonical", href: "https://smartushering.lovable.app/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(homeQuery),
   component: Home,

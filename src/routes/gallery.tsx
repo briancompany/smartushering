@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useState } from "react";
@@ -16,8 +17,9 @@ export const Route = createFileRoute("/gallery")({
     { property: "og:title", content: "Gallery — Smart Ushering Kenya" },
     { property: "og:description", content: "Photos from weddings, conferences, VIP events and more across Kenya." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/gallery` },
     { name: "twitter:card", content: "summary" },
-  ], links: [{ rel: "canonical", href: "https://smartushering.lovable.app/gallery" }] }),
+  ], links: [{ rel: "canonical", href: `${SITE_URL}/gallery` }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
   component: Page,
   errorComponent: ({ error }) => <div className="p-8">{error instanceof Error ? error.message : String(error)}</div>,
@@ -26,7 +28,9 @@ export const Route = createFileRoute("/gallery")({
 function Page() {
   const { data } = useSuspenseQuery(q);
   const [cat, setCat] = useState("All");
-  const filtered = cat === "All" ? data : data.filter((i) => i.category === cat);
+  // Hide duplicate rows that reference the exact same uploaded image.
+  const uniqueImages = Array.from(new Map(data.map((image) => [image.image_url, image])).values());
+  const filtered = cat === "All" ? uniqueImages : uniqueImages.filter((i) => i.category === cat);
   return (
     <PublicLayout>
       <section className="gradient-navy py-14 text-primary-foreground">

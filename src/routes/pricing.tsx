@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useState } from "react";
@@ -23,8 +24,9 @@ export const Route = createFileRoute("/pricing")({
     { property: "og:title", content: "Pricing — Smart Ushering Kenya" },
     { property: "og:description", content: "Transparent per-usher pricing for weddings, corporate and VIP events across Kenya." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/pricing` },
     { name: "twitter:card", content: "summary" },
-  ], links: [{ rel: "canonical", href: "https://smartushering.lovable.app/pricing" }] }),
+  ], links: [{ rel: "canonical", href: `${SITE_URL}/pricing` }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
   component: Page,
   errorComponent: ({ error }) => <div className="p-8">Couldn't load: {error instanceof Error ? error.message : String(error)}</div>,

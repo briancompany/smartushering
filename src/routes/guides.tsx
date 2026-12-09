@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { BookOpen, ArrowRight, CalendarDays } from "lucide-react";
@@ -26,9 +27,10 @@ export const Route = createFileRoute("/guides")({
       { property: "og:title", content: "Event Planning Guides — Smart Ushering Kenya" },
       { property: "og:description", content: "Free planning guides from Nairobi's ushering experts — usher counts, checklists and event day timelines." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/guides` },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://smartushering.lovable.app/guides" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/guides` }],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
   component: Page,

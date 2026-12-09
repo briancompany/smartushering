@@ -48,6 +48,8 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 // WhatsApp (wa.me) and Google Maps are opened via top-level navigation, so
 // they do not need CSP allowances.
 // ---------------------------------------------------------------------------
+// Legacy Lovable-hosted media is allowed only as an asset origin for existing content;
+// it is not used for canonical URLs, navigation, sitemap entries or generated links.
 const CSP = [
   "default-src 'self'",
   // 'unsafe-inline' for scripts is required because TanStack Start streams

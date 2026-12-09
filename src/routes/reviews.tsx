@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -14,8 +15,10 @@ export const Route = createFileRoute("/reviews")({
       { property: "og:title", content: "Customer Reviews — Smart Ushering" },
       { property: "og:description", content: "Hear from clients who trusted Smart Ushering for their weddings, corporate galas, and VIP events." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/reviews` },
     { name: "twitter:card", content: "summary" },
   ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/reviews` }],
   }),
   component: Page,
 });
