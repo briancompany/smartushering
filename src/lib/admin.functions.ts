@@ -272,6 +272,10 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
     image_url: z.string().url().max(2000),
     file_hash: z.string().regex(/^[a-f0-9]{64}$/),
     caption: z.string().max(300).optional(),
+    alt_text: z.string().max(300).optional(),
+    event_title: z.string().max(160).optional(),
+    event_description: z.string().max(5000).optional(),
+    services_demonstrated: z.array(z.string().max(100)).max(12).optional(),
     display_order: z.number().int().min(0).default(0),
   }).parse(d))
   .handler(async ({ data }) => {
@@ -283,11 +287,21 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
       .limit(1);
     if (lookupError) throw new Error(lookupError.message);
     if (duplicate?.length) throw new Error("This exact image has already been uploaded. Choose a different photo.");
-    const { token } = data;
+    const title = (data.event_title ?? "").trim();
+    const description = (data.event_description ?? "").trim();
+    if (title && description.length < 120) throw new Error("Add at least 120 characters describing the actual ushering work before publishing this portfolio page.");
+    const slug = title && description.length >= 120
+      ? title.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
+      : null;
     const { error } = await supabaseAdmin.from("gallery_images").insert({
       category: data.category,
       image_url: data.image_url,
       caption: data.caption,
+      alt_text: data.alt_text,
+      event_title: title || null,
+      event_slug: slug,
+      event_description: description || null,
+      services_demonstrated: data.services_demonstrated ?? [],
       display_order: data.display_order,
     });
     if (error) throw new Error(error.message);
