@@ -15,6 +15,7 @@ export const Route = createFileRoute("/faq")({
     { property: "og:title", content: "FAQ — Smart Ushering Kenya" },
     { property: "og:description", content: "Answers to common questions about our ushering services." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/faq` },
     { name: "twitter:card", content: "summary" },
   ], links: [{ rel: "canonical", href: `${SITE_URL}/faq` }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
