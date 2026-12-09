@@ -27,7 +27,9 @@ export const Route = createFileRoute("/gallery")({
 function Page() {
   const { data } = useSuspenseQuery(q);
   const [cat, setCat] = useState("All");
-  const filtered = cat === "All" ? data : data.filter((i) => i.category === cat);
+  // Hide duplicate rows that reference the exact same uploaded image.
+  const uniqueImages = Array.from(new Map(data.map((image) => [image.image_url, image])).values());
+  const filtered = cat === "All" ? uniqueImages : uniqueImages.filter((i) => i.category === cat);
   return (
     <PublicLayout>
       <section className="gradient-navy py-14 text-primary-foreground">
