@@ -38,6 +38,7 @@ export const Route = createFileRoute("/book")({
       { property: "og:title", content: "Book Event — Smart Ushering" },
       { property: "og:description", content: "Book professional ushers for your event. Add-ons, discount codes and instant cost estimate." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/book` },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/book` }],
