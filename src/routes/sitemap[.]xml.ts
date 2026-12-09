@@ -37,8 +37,21 @@ export const Route = createFileRoute("/sitemap.xml")({
               if (article.slug) urls.add(`${SITE_URL}/guides/${encodeURIComponent(article.slug)}`);
             }
           }
+          const { data: portfolioRows, error: portfolioError } = await supabase
+            .from("gallery_images")
+            .select("event_slug,event_description")
+            .not("event_slug", "is", null)
+            .not("event_description", "is", null)
+            .limit(1000);
+          if (!portfolioError) {
+            for (const row of portfolioRows ?? []) {
+              if (row.event_slug && row.event_description && row.event_description.length >= 120) {
+                urls.add(`${SITE_URL}/events/${encodeURIComponent(row.event_slug)}`);
+              }
+            }
+          }
         } catch {
-          // Keep static URLs available if the guides table is temporarily unavailable.
+          // Keep static URLs available if dynamic content tables are temporarily unavailable.
         }
 
         const locs = [...urls].map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`);
