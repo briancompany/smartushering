@@ -355,6 +355,32 @@ export const adminUpdateGalleryImageMetadata = createServerFn({ method: "POST" }
     return { ok: true, event_slug: slug };
   });
 
+export const adminBackfillGalleryImageVisualHash = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({
+    token: z.string(),
+    id: z.string().uuid(),
+    visual_hash: z.string().regex(/^[a-f0-9]{16}$/),
+  }).parse(d))
+  .handler(async ({ data }) => {
+    await requireRole(data.token, ["media_content"]);
+    const { data: candidates, error: lookupError } = await supabaseAdmin
+      .from("gallery_images")
+      .select("visual_hash")
+      .neq("id", data.id)
+      .not("visual_hash", "is", null)
+      .limit(1000);
+    if (lookupError) throw new Error(lookupError.message);
+    const bits = (hex: string) => hex.split("").reduce((sum, digit) => sum + Number(digit).toString(2).replace(/0/g, "").length, 0);
+    const distance = (a: string, b: string) => bits((BigInt("0x" + a) ^ BigInt("0x" + b)).toString(16).padStart(16, "0"));
+    const similarityReview = (candidates ?? []).some((row) => row.visual_hash && distance(data.visual_hash, row.visual_hash) <= 6);
+    const { error } = await supabaseAdmin.from("gallery_images")
+      .update({ visual_hash: data.visual_hash, similarity_review: similarityReview })
+      .eq("id", data.id)
+      .is("visual_hash", null);
+    if (error) throw new Error(error.message);
+    return { ok: true, similarity_review: similarityReview };
+  });
+
 export const adminDeleteGalleryImage = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ token: z.string(), id: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
