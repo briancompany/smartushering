@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -7,13 +8,14 @@ import { submitGrievance } from "@/lib/phase3.functions";
 
 export const Route = createFileRoute("/concerns")({
   head: () => ({ meta: [
+      { name: "robots", content: "noindex,follow" },
     { title: "Submit a Concern — Smart Ushering" },
     { name: "description", content: "Send a confidential complaint, grievance, or feedback. Submit anonymously if you prefer." },
     { property: "og:title", content: "Submit a Concern — Smart Ushering" },
     { property: "og:description", content: "Send a confidential complaint, grievance, or feedback. Submit anonymously if you prefer." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
-  ] }),
+    ], links: [{ rel: "canonical", href: `${SITE_URL}/concerns` }] }),
   component: Page,
 });
 
