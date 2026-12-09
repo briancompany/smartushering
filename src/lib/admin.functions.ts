@@ -283,8 +283,13 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
       .limit(1);
     if (lookupError) throw new Error(lookupError.message);
     if (duplicate?.length) throw new Error("This exact image has already been uploaded. Choose a different photo.");
-    const { token, file_hash: _fileHash, ...rest } = data;
-    const { error } = await supabaseAdmin.from("gallery_images").insert(rest);
+    const { token } = data;
+    const { error } = await supabaseAdmin.from("gallery_images").insert({
+      category: data.category,
+      image_url: data.image_url,
+      caption: data.caption,
+      display_order: data.display_order,
+    });
     if (error) throw new Error(error.message);
     return { ok: true };
   });
