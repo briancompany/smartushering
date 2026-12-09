@@ -43,6 +43,7 @@ function Page() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Pricing</p>
           <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Simple, transparent rates</h1>
           <p className="mt-4 text-primary-foreground/80">All prices are per usher per event.</p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/75">Choose a package as a starting point. The final arrangement depends on the number of ushers requested, the responsibilities involved and the practical details of your event. Share your date, location and requirements when requesting a booking so we can confirm the relevant arrangements.</p>
         </div>
       </section>
       <section className="bg-cream py-16">
@@ -64,6 +65,10 @@ function Page() {
               <Link to="/book" className="mt-8 block rounded-md bg-navy py-3 text-center text-sm font-semibold text-primary-foreground hover:opacity-90">Book this package</Link>
             </div>
           ))}
+        </div>
+        <div className="mx-auto mt-10 max-w-4xl rounded-2xl border bg-white p-6">
+          <h2 className="font-display text-lg font-semibold text-navy">What affects your ushering quote?</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">The package rate is shown per usher. Your event brief helps determine the team size and responsibilities: guest numbers, entrances, registration needs, seating arrangements, programme flow and any special protocol instructions. Transport arrangements are discussed according to the event location.</p>
         </div>
         <div className="mx-auto mt-12 max-w-4xl rounded-2xl border bg-white p-8">
           <h3 className="font-display text-lg font-semibold text-navy">Additional Charges</h3>
