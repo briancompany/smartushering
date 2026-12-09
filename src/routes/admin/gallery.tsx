@@ -32,23 +32,33 @@ function Page() {
   const [uploading, setUploading] = useState(false);
 
   if (!token) return null;
+  const uniqueImages = Array.from(new Map((data ?? []).map((img) => [img.image_url, img])).values());
   const refresh = () => { qc.invalidateQueries({ queryKey: ["admin-gallery"] }); qc.invalidateQueries({ queryKey: ["gallery"] }); };
 
   const upload = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!file) return toast.error("Choose an image");
     setUploading(true);
+    let uploadedPath: string | null = null;
     try {
-      const path = `${Date.now()}-${file.name}`;
+      const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+      const fileHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+      const path = `${fileHash}-${safeName}`;
+      uploadedPath = path;
       const { error: upErr } = await supabase.storage.from("gallery").upload(path, file);
       if (upErr) throw upErr;
       const { data: signed } = await supabase.storage.from("gallery").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
       if (!signed) throw new Error("Failed to get URL");
-      await add({ data: { token, category: form.category, image_url: signed.signedUrl, caption: form.caption || undefined, display_order: 0 } });
+      await add({ data: { token, category: form.category, image_url: signed.signedUrl, file_hash: fileHash, caption: form.caption || undefined, display_order: 0 } });
+      uploadedPath = null;
       toast.success("Uploaded");
       setFile(null); setForm({ ...form, caption: "" });
       refresh();
-    } catch (e) { toast.error(e instanceof Error ? e.message : "Failed"); }
+    } catch (e) {
+      if (uploadedPath) await supabase.storage.from("gallery").remove([uploadedPath]);
+      toast.error(e instanceof Error ? e.message : "Failed");
+    }
     finally { setUploading(false); }
   };
 
@@ -70,7 +80,7 @@ function Page() {
       </form>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {data?.map((img) => (
+        {uniqueImages.map((img) => (
           <div key={img.id} className="group relative overflow-hidden rounded-xl border bg-white">
             <img src={img.image_url} alt={img.caption ?? ""} className="aspect-square w-full object-cover" />
             <div className="p-2 text-xs">
@@ -80,7 +90,7 @@ function Page() {
             <button onClick={() => remove(img.id)} className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-md bg-rose-600 text-white opacity-0 transition-opacity group-hover:opacity-100"><Trash2 className="h-4 w-4" /></button>
           </div>
         ))}
-        {data?.length === 0 && <div className="col-span-full rounded-xl border-2 border-dashed p-12 text-center text-muted-foreground">No images yet.</div>}
+        {uniqueImages.length === 0 && <div className="col-span-full rounded-xl border-2 border-dashed p-12 text-center text-muted-foreground">No images yet.</div>}
       </div>
     </AdminLayout>
   );
