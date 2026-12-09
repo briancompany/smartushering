@@ -14,6 +14,7 @@ export const Route = createFileRoute("/concerns")({
     { property: "og:title", content: "Submit a Concern — Smart Ushering" },
     { property: "og:description", content: "Send a confidential complaint, grievance, or feedback. Submit anonymously if you prefer." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/concerns` },
     { name: "twitter:card", content: "summary" },
     ], links: [{ rel: "canonical", href: `${SITE_URL}/concerns` }] }),
   component: Page,
