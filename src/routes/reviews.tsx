@@ -16,6 +16,7 @@ export const Route = createFileRoute("/reviews")({
       { property: "og:title", content: "Customer Reviews — Smart Ushering" },
       { property: "og:description", content: "Hear from clients who trusted Smart Ushering for their weddings, corporate galas, and VIP events." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/reviews` },
     { name: "twitter:card", content: "summary" },
   ],
   }),
