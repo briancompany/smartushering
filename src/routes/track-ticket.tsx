@@ -7,6 +7,8 @@ import { publicTrackTicket } from "@/lib/tickets.functions";
 
 export const Route = createFileRoute("/track-ticket")({
   head: () => ({ meta: [
+      { name: "robots", content: "noindex,follow" },
+      { name: "robots", content: "noindex,follow" },
     { title: "Track your ticket — Smart Ushering" },
     { name: "description", content: "Check the status of a support ticket you submitted to Smart Ushering." },
     { property: "og:title", content: "Track your ticket — Smart Ushering" },
