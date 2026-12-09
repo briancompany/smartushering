@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -90,7 +91,7 @@ function Page() {
   const waNumber = (p: string | null | undefined) => (p ?? "").replace(/[^0-9]/g, "").replace(/^0/, "254");
 
   const genericTicketMessage = (t: { ticket_no: string; submitter_name: string | null; status: string; subject: string; admin_response: string | null }) => {
-    const trackUrl = `${window.location.origin}/track-ticket`;
+    const trackUrl = `${SITE_URL}/track-ticket`;
     return `Hi ${t.submitter_name ?? "there"}, update on your Smart Ushering ticket ${t.ticket_no}\n\nSubject: ${t.subject}\nStatus: ${t.status.replace("_"," ")}` +
       (t.admin_response ? `\n\nResponse:\n${t.admin_response}` : "") +
       `\n\nTrack any time: ${trackUrl}`;
