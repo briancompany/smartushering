@@ -294,6 +294,42 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const adminUpdateGalleryImageMetadata = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({
+    token: z.string(),
+    id: z.string().uuid(),
+    category: z.string().min(1).max(100),
+    caption: z.string().max(300).optional().or(z.literal("")),
+    alt_text: z.string().max(300).optional().or(z.literal("")),
+    event_title: z.string().max(160).optional().or(z.literal("")),
+    event_description: z.string().max(5000).optional().or(z.literal("")),
+    services_demonstrated: z.array(z.string().max(100)).max(12).optional(),
+  }).parse(d))
+  .handler(async ({ data }) => {
+    const admin = await requireRole(data.token, ["media_content"]);
+    const title = (data.event_title ?? "").trim();
+    const description = (data.event_description ?? "").trim();
+    if (title && description.length < 120) {
+      throw new Error("Add at least 120 characters describing the actual ushering work before publishing this portfolio page.");
+    }
+    const slug = title && description.length >= 120
+      ? title.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
+      : null;
+    const update = {
+      category: data.category,
+      caption: (data.caption ?? "").trim() || null,
+      alt_text: (data.alt_text ?? "").trim() || null,
+      event_title: title || null,
+      event_slug: slug,
+      event_description: description || null,
+      services_demonstrated: data.services_demonstrated ?? [],
+    };
+    const { error } = await supabaseAdmin.from("gallery_images").update(update).eq("id", data.id);
+    if (error) throw new Error(error.message);
+    await logAudit({ actor: admin.username, action: "gallery.metadata.update", entity: "gallery_image", entity_id: data.id, diff: update });
+    return { ok: true, event_slug: slug };
+  });
+
 export const adminDeleteGalleryImage = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ token: z.string(), id: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
