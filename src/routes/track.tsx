@@ -14,6 +14,7 @@ export const Route = createFileRoute("/track")({
     { property: "og:title", content: "Track your booking — Smart Ushering" },
     { property: "og:description", content: "Check the live status of your event booking with your reference number." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/track` },
     { name: "twitter:card", content: "summary" },
     ], links: [{ rel: "canonical", href: `${SITE_URL}/track` }] }),
   component: Page,
