@@ -17,6 +17,7 @@ export const Route = createFileRoute("/gallery")({
     { property: "og:title", content: "Gallery — Smart Ushering Kenya" },
     { property: "og:description", content: "Photos from weddings, conferences, VIP events and more across Kenya." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/gallery` },
     { name: "twitter:card", content: "summary" },
   ], links: [{ rel: "canonical", href: `${SITE_URL}/gallery` }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
