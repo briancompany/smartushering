@@ -45,9 +45,9 @@ function Page() {
       const fileHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
       const path = `${fileHash}-${safeName}`;
-      uploadedPath = path;
       const { error: upErr } = await supabase.storage.from("gallery").upload(path, file);
       if (upErr) throw upErr;
+      uploadedPath = path;
       const { data: signed } = await supabase.storage.from("gallery").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
       if (!signed) throw new Error("Failed to get URL");
       await add({ data: { token, category: form.category, image_url: signed.signedUrl, file_hash: fileHash, caption: form.caption || undefined, display_order: 0 } });
