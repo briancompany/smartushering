@@ -6,7 +6,8 @@ import { getQuoteByReference } from "@/lib/admin-phase2.functions";
 
 export const Route = createFileRoute("/quote/$reference")({
   head: () => ({ meta: [
-      { name: "robots", content: "noindex,follow" },{ title: "Your Quotation — Smart Ushering" },
+      { name: "robots", content: "noindex,follow" },
+    { title: "Your Quotation — Smart Ushering" },
     { name: "description", content: "Access your quotation at Smart Ushering." },
     { property: "og:title", content: "Your Quotation — Smart Ushering" },
     { property: "og:description", content: "Access your quotation at Smart Ushering." },
