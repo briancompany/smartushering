@@ -302,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
   '/image-sitemap.xml': typeof ImageSitemapDotxmlRoute
+  '/image-sitemap.xml': typeof ImageSitemapDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staff': typeof StaffRoute
   '/track': typeof TrackRoute
@@ -349,6 +350,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/image-sitemap.xml': typeof ImageSitemapDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staff': typeof StaffRoute
   '/track': typeof TrackRoute
@@ -397,6 +399,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/image-sitemap.xml': typeof ImageSitemapDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staff': typeof StaffRoute
   '/track': typeof TrackRoute
@@ -447,6 +450,7 @@ export interface FileRouteTypes {
     | '/reviews'
     | '/services'
     | '/image-sitemap.xml'
+    | '/image-sitemap.xml'
     | '/sitemap.xml'
     | '/staff'
     | '/track'
@@ -494,6 +498,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/reviews'
     | '/services'
+    | '/image-sitemap.xml'
     | '/sitemap.xml'
     | '/staff'
     | '/track'
@@ -541,6 +546,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/reviews'
     | '/services'
+    | '/image-sitemap.xml'
     | '/sitemap.xml'
     | '/staff'
     | '/track'
@@ -713,6 +719,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-sitemap.xml': {
+      id: '/image-sitemap.xml'
+      path: '/image-sitemap.xml'
+      fullPath: '/image-sitemap.xml'
+      preLoaderRoute: typeof ImageSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
