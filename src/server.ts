@@ -48,6 +48,8 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 // WhatsApp (wa.me) and Google Maps are opened via top-level navigation, so
 // they do not need CSP allowances.
 // ---------------------------------------------------------------------------
+// Legacy Lovable-hosted media is allowed only as an asset origin for existing content;
+// it is not used for canonical URLs, navigation, sitemap entries or generated links.
 const CSP = [
   "default-src 'self'",
   // 'unsafe-inline' for scripts is required because TanStack Start streams
@@ -57,8 +59,8 @@ const CSP = [
   // and React inline style props (e.g. Radix, charts).
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://*.supabase.co https://*.r2.dev",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  "img-src 'self' data: blob: https://*.supabase.co https://*.r2.dev https://*.lovable.app",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.lovable.app",
   "media-src 'self' blob: https://*.supabase.co",
   "worker-src 'self' blob:",
   // Google Maps is embedded on the Contact page; wa.me links open by
