@@ -23,9 +23,9 @@ export const Route = createFileRoute("/guides")({
   head: () => ({
     meta: [
       { title: "Event Planning Guides — Smart Ushering Kenya" },
-      { name: "description", content: "Free planning guides: how many ushers you need, wedding ushering checklists and event day timelines from Nairobi's ushering experts." },
+      { name: "description", content: "Practical event planning guides covering guest reception, ushering team size, wedding seating and conference registration from Smart Ushering Kenya." },
       { property: "og:title", content: "Event Planning Guides — Smart Ushering Kenya" },
-      { property: "og:description", content: "Free planning guides from Nairobi's ushering experts — usher counts, checklists and event day timelines." },
+      { property: "og:description", content: "Practical guidance for planning guest reception, registration, seating and professional ushering for events across Kenya." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/guides` },
       { name: "twitter:card", content: "summary" },
@@ -46,7 +46,7 @@ function Page() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Planning Guides</p>
           <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Plan your event with confidence</h1>
-          <p className="mt-3 max-w-2xl text-primary-foreground/80">Practical guides from our team — how many ushers you need, what to prepare, and how the day should run.</p>
+          <p className="mt-3 max-w-2xl text-primary-foreground/80">Use these practical resources to plan guest arrival, registration, seating and the responsibilities of an ushering team. Each guide focuses on a different planning question so organisers can prepare a clear brief before requesting services.</p>
         </div>
       </section>
       <section className="bg-cream py-14">
