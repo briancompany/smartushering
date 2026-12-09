@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -28,7 +29,7 @@ function ActionsModal({ q, onClose }: { q: QuoteAction; onClose: () => void }) {
     ? q.customerPhone.replace(/\D/g, "").replace(/^0/, "254")
     : DEFAULT_WA;
 
-  const quotePageUrl = `https://smartushering.vercel.app/quote/${q.reference}`;
+  const quotePageUrl = `${SITE_URL}/quote/${q.reference}`;
   const waMessage = encodeURIComponent(
     `Dear ${q.customerName ?? "Customer"},\n\nPlease find your Smart Ushering quotation (${q.reference}) at the link below:\n\n${quotePageUrl}\n\nFor any queries, call us on 0112 836 281.\n\nSmart Ushering — Every Guest Matters.`
   );
