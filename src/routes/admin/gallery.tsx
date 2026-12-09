@@ -5,19 +5,19 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Trash2, Save } from "lucide-react";
 import { AdminLayout, useAdminToken } from "@/components/AdminLayout";
-import { adminAddGalleryImage, adminDeleteGalleryImage, adminUpdateGalleryImageMetadata } from "@/lib/admin.functions";
+import { adminAddGalleryImage, adminDeleteGalleryImage, adminUpdateGalleryImageMetadata, adminBackfillGalleryImageVisualHash } from "@/lib/admin.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 const CATEGORIES = ["Weddings", "Conferences", "Corporate Events", "Graduations", "VIP Events", "Funerals", "Brand Activations"];
 type Draft = { category: string; caption: string; alt_text: string; event_title: string; event_description: string; services: string };
-type GalleryRow = { id: string; category: string; image_url: string; caption: string | null; alt_text?: string | null; event_title?: string | null; event_description?: string | null; services_demonstrated?: string[] | null; similarity_review?: boolean };
+type GalleryRow = { id: string; category: string; image_url: string; caption: string | null; alt_text?: string | null; event_title?: string | null; event_description?: string | null; services_demonstrated?: string[] | null; similarity_review?: boolean; visual_hash?: string | null };
 
 export const Route = createFileRoute("/admin/gallery")({
   head: () => ({ meta: [{ name: "robots", content: "noindex,nofollow" }, { title: "Gallery — Admin — Smart Ushering" }] }),
   component: Page,
 });
 
-async function computeVisualHash(file: File): Promise<string> {
+async function computeVisualHash(file: Blob): Promise<string> {
   const bitmap = await createImageBitmap(file);
   try {
     const canvas = document.createElement("canvas");
@@ -50,13 +50,13 @@ function Page() {
   const qc = useQueryClient();
   const add = useServerFn(adminAddGalleryImage);
   const del = useServerFn(adminDeleteGalleryImage);
-  const saveMetadata = useServerFn(adminUpdateGalleryImageMetadata);
+  const saveMetadata = useServerFn(adminUpdateGalleryImageMetadata);\n  const backfillHash = useServerFn(adminBackfillGalleryImageVisualHash);
   const { data } = useQuery({ queryKey: ["admin-gallery"], queryFn: async () => (await supabase.from("gallery_images").select("*").order("display_order", { ascending: false })).data ?? [] });
   const [form, setForm] = useState<Draft>({ category: CATEGORIES[0], caption: "", alt_text: "", event_title: "", event_description: "", services: "" });
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
-  const [savingId, setSavingId] = useState<string | null>(null);
+  const [savingId, setSavingId] = useState<string | null>(null);\n  const [scanning, setScanning] = useState(false);\n  const [scanProgress, setScanProgress] = useState("");
 
   if (!token) return null;
   const uniqueImages = Array.from(new Map(((data ?? []) as GalleryRow[]).map((img) => [img.image_url, img])).values());
@@ -98,6 +98,34 @@ function Page() {
       if (uploadedPath) await supabase.storage.from("gallery").remove([uploadedPath]);
       toast.error(e instanceof Error ? e.message : "Upload failed");
     } finally { setUploading(false); }
+  };
+
+  const scanLegacyImages = async () => {
+    const pending = uniqueImages.filter((img) => !img.visual_hash);
+    if (!pending.length) return toast.success("All gallery images already have similarity fingerprints.");
+    setScanning(true);
+    let scanned = 0;
+    let skipped = 0;
+    try {
+      for (let index = 0; index < pending.length; index++) {
+        const img = pending[index];
+        setScanProgress(`Scanning ${index + 1} of ${pending.length}`);
+        try {
+          const response = await fetch(img.image_url);
+          if (!response.ok) throw new Error("Image URL unavailable");
+          const visualHash = await computeVisualHash(await response.blob());
+          await backfillHash({ data: { token, id: img.id, visual_hash: visualHash } });
+          scanned++;
+        } catch {
+          skipped++;
+        }
+      }
+      refresh();
+      toast.success(`Scanned ${scanned} existing images${skipped ? `; ${skipped} could not be read and were left unchanged` : ""}.`);
+    } finally {
+      setScanning(false);
+      setScanProgress("");
+    }
   };
 
   const save = async (img: GalleryRow) => {
@@ -152,7 +180,10 @@ function Page() {
         <p className="text-xs text-muted-foreground sm:col-span-2">Leave the portfolio title and description empty if this is only a gallery image. A public event page is created only when you supply a real title and a substantive description.</p>
       </form>
 
-      <h2 className="mt-8 font-display text-xl font-semibold text-navy">Existing photographs — review and enrich</h2>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div><h2 className="font-display text-xl font-semibold text-navy">Existing photographs — review and enrich</h2><p className="mt-1 text-xs text-muted-foreground">All existing photographs are retained. Add accurate captions, alt text and portfolio details where you know them; no dates or locations are required.</p></div>
+        <button type="button" onClick={scanLegacyImages} disabled={scanning} className="rounded-md border border-navy px-4 py-2 text-xs font-semibold text-navy disabled:opacity-50">{scanning ? scanProgress || "Scanning..." : "Scan existing images for similarity"}</button>
+      </div>
       <p className="mt-1 text-xs text-muted-foreground">All existing photographs are retained. Add accurate captions, alt text and portfolio details where you know them; no dates or locations are required.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {uniqueImages.map((img) => {
