@@ -60,6 +60,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-title", content: "Smart Ushering" },
       { title: "Smart Ushering — Professional Ushering Services in Kenya" },
       { name: "description", content: "Premium ushering, guest management and event support across Kenya. 30+ trained professionals for weddings, corporate events and VIP functions." },
+      { name: "google-site-verification", content: "IGuSTDmQDhJM3wIKnDK_iA53Z_1CTidGDJfSmpDV2s8" },
       { name: "author", content: "Smart Ushering" },
       { name: "keywords", content: "ushering services Kenya, event ushers Nairobi, wedding ushers, corporate ushers, VIP guest management, protocol assistance" },
       { property: "og:title", content: "Smart Ushering — Professional Ushering Services in Kenya" },
