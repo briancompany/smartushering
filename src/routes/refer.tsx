@@ -13,6 +13,7 @@ export const Route = createFileRoute("/refer")({
       { property: "og:title", content: "Refer & Earn — Smart Ushering Kenya" },
       { property: "og:description", content: "Refer a friend to Smart Ushering and get 5% off your next booking." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/refer` },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/refer` }],
