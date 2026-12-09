@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/contact")({
     { property: "og:description", content: "Get in touch with Smart Ushering: phone, WhatsApp and email." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
-  ], links: [{ rel: "canonical", href: "https://smartushering.lovable.app/contact" }] }),
+  ], links: [{ rel: "canonical", href: `${SITE_URL}/contact` }] }),
   component: Page,
 });
 
