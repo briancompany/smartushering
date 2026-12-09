@@ -159,6 +159,7 @@ function Page() {
           const d = drafts[img.id] ?? toDraft(img);
           return <div key={img.id} className="overflow-hidden rounded-xl border bg-white">
             <img src={img.image_url} alt={d.alt_text || d.caption || img.category} className="aspect-[4/3] w-full object-cover" />
+            {img.similarity_review && <div className="bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">Possible visual duplicate — review manually. Existing images are preserved.</div>}
             <div className="grid gap-2 p-3">
               <label className="grid gap-1 text-xs">Category<select value={d.category} onChange={(e) => setDraft(img, "category", e.target.value)} className="rounded border px-2 py-1.5 text-sm">{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
               <label className="grid gap-1 text-xs">Portfolio title<input value={d.event_title} onChange={(e) => setDraft(img, "event_title", e.target.value)} placeholder="Optional" className="rounded border px-2 py-1.5 text-sm" /></label>
