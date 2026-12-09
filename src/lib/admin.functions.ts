@@ -271,6 +271,7 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
     category: z.string().min(1).max(100),
     image_url: z.string().url().max(2000),
     file_hash: z.string().regex(/^[a-f0-9]{64}$/),
+    visual_hash: z.string().regex(/^[a-f0-9]{16}$/).optional(),
     caption: z.string().max(300).optional(),
     alt_text: z.string().max(300).optional(),
     event_title: z.string().max(160).optional(),
@@ -289,6 +290,14 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
     if (duplicate?.length) throw new Error("This exact image has already been uploaded. Choose a different photo.");
     const title = (data.event_title ?? "").trim();
     const description = (data.event_description ?? "").trim();
+    let similarityReview = false;
+    if (data.visual_hash) {
+      const { data: candidates, error: hashError } = await supabaseAdmin.from("gallery_images").select("visual_hash").not("visual_hash", "is", null).limit(1000);
+      if (hashError) throw new Error(hashError.message);
+      const bits = (hex: string) => hex.split("").reduce((sum, digit) => sum + Number(digit).toString(2).replace(/0/g, "").length, 0);
+      const distance = (a: string, b: string) => bits((BigInt("0x" + a) ^ BigInt("0x" + b)).toString(16).padStart(16, "0"));
+      similarityReview = (candidates ?? []).some((row) => row.visual_hash && distance(data.visual_hash!, row.visual_hash) <= 6);
+    }
     if (title && description.length < 120) throw new Error("Add at least 120 characters describing the actual ushering work before publishing this portfolio page.");
     const slug = title && description.length >= 120
       ? title.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
@@ -298,6 +307,8 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
       image_url: data.image_url,
       caption: data.caption,
       alt_text: data.alt_text,
+      visual_hash: data.visual_hash ?? null,
+      similarity_review: similarityReview,
       event_title: title || null,
       event_slug: slug,
       event_description: description || null,
