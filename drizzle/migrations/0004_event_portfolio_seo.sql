@@ -164,3 +164,9 @@ COMMENT ON COLUMN public.gallery_images.visual_hash IS
   '64-bit average-hash fingerprint used only to flag visually similar portfolio uploads for human review.';
 COMMENT ON COLUMN public.gallery_images.similarity_review IS
   'True when a new upload resembles another stored image; review manually and preserve existing images unless an administrator decides otherwise.';
+
+-- Give legacy photographs a truthful fallback description based only on their
+-- existing category. Admins can replace this with a more precise visual description.
+UPDATE public.gallery_images
+SET alt_text = category || ' event ushering photograph by Smart Ushering'
+WHERE alt_text IS NULL OR btrim(alt_text) = '';
