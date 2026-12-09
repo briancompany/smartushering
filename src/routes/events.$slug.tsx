@@ -46,6 +46,22 @@ export const Route = createFileRoute("/events/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: first?.event_slug ? [{ rel: "canonical", href: `${SITE_URL}/events/${first.event_slug}` }] : [],
+      scripts: first ? [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          description,
+          url: `${SITE_URL}/events/${first.event_slug}`,
+          mainEntity: (loaderData ?? []).map((image) => ({
+            "@type": "ImageObject",
+            contentUrl: image.image_url,
+            name: image.alt_text || image.caption || title,
+            caption: image.caption || undefined,
+          })),
+        }),
+      }] : [],
     };
   },
   loader: ({ params, context }) => context.queryClient.ensureQueryData(portfolioQuery(params.slug)),
