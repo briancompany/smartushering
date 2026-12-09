@@ -300,7 +300,7 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
     }
     if (title && description.length < 120) throw new Error("Add at least 120 characters describing the actual ushering work before publishing this portfolio page.");
     const slug = title && description.length >= 120
-      ? title.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
+      ? title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
       : null;
     const { error } = await supabaseAdmin.from("gallery_images").insert({
       category: data.category,
@@ -338,7 +338,7 @@ export const adminUpdateGalleryImageMetadata = createServerFn({ method: "POST" }
       throw new Error("Add at least 120 characters describing the actual ushering work before publishing this portfolio page.");
     }
     const slug = title && description.length >= 120
-      ? title.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
+      ? title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
       : null;
     const update = {
       category: data.category,
