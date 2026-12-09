@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +10,7 @@ import { listApprovedReviews, submitReview } from "@/lib/reviews.functions";
 export const Route = createFileRoute("/reviews")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex,follow" },
       { title: "Customer Reviews — Smart Ushering Nairobi" },
       { name: "description", content: "Read genuine reviews from Smart Ushering clients across Kenya and share your own experience with our professional event ushers." },
       { property: "og:title", content: "Customer Reviews — Smart Ushering" },
