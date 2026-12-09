@@ -270,12 +270,20 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
     token: z.string(),
     category: z.string().min(1).max(100),
     image_url: z.string().url().max(2000),
+    file_hash: z.string().regex(/^[a-f0-9]{64}$/),
     caption: z.string().max(300).optional(),
     display_order: z.number().int().min(0).default(0),
   }).parse(d))
   .handler(async ({ data }) => {
     await requireRole(data.token, ["media_content"]);
-    const { token, ...rest } = data;
+    const { data: duplicate, error: lookupError } = await supabaseAdmin
+      .from("gallery_images")
+      .select("id")
+      .ilike("image_url", `%${data.file_hash}%`)
+      .limit(1);
+    if (lookupError) throw new Error(lookupError.message);
+    if (duplicate?.length) throw new Error("This exact image has already been uploaded. Choose a different photo.");
+    const { token, file_hash: _fileHash, ...rest } = data;
     const { error } = await supabaseAdmin.from("gallery_images").insert(rest);
     if (error) throw new Error(error.message);
     return { ok: true };
