@@ -143,3 +143,12 @@
     box-shadow: 0 20px 60px -20px oklch(0.22 0.045 260 / 0.25);
   }
 }
+
+
+/* Mobile public navigation: reserve safe-area space and keep controls clear. */
+@layer utilities {
+  .mobile-bottom-nav {
+    min-height: calc(4.25rem + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
