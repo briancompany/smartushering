@@ -155,3 +155,12 @@ FROM (VALUES
 ('How do I get pricing?', 'Visit the pricing page for the current packages and charges, or contact us with your event requirements for a quote based on your arrangements.', 17)
 ) AS v(question, answer, display_order)
 WHERE NOT EXISTS (SELECT 1 FROM public.faqs f WHERE lower(f.question) = lower(v.question));
+
+ALTER TABLE public.gallery_images
+  ADD COLUMN IF NOT EXISTS visual_hash text,
+  ADD COLUMN IF NOT EXISTS similarity_review boolean NOT NULL DEFAULT false;
+
+COMMENT ON COLUMN public.gallery_images.visual_hash IS
+  '64-bit average-hash fingerprint used only to flag visually similar portfolio uploads for human review.';
+COMMENT ON COLUMN public.gallery_images.similarity_review IS
+  'True when a new upload resembles another stored image; review manually and preserve existing images unless an administrator decides otherwise.';
