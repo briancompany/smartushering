@@ -24,6 +24,7 @@ export const Route = createFileRoute("/pricing")({
     { property: "og:title", content: "Pricing — Smart Ushering Kenya" },
     { property: "og:description", content: "Transparent per-usher pricing for weddings, corporate and VIP events across Kenya." },
     { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/pricing` },
     { name: "twitter:card", content: "summary" },
   ], links: [{ rel: "canonical", href: `${SITE_URL}/pricing` }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
