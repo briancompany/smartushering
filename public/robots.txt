@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin
 
 Sitemap: https://smartushering.vercel.app/sitemap.xml
+Sitemap: https://smartushering.vercel.app/image-sitemap.xml

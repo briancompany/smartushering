@@ -271,7 +271,12 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
     category: z.string().min(1).max(100),
     image_url: z.string().url().max(2000),
     file_hash: z.string().regex(/^[a-f0-9]{64}$/),
+    visual_hash: z.string().regex(/^[a-f0-9]{16}$/).optional(),
     caption: z.string().max(300).optional(),
+    alt_text: z.string().max(300).optional(),
+    event_title: z.string().max(160).optional(),
+    event_description: z.string().max(5000).optional(),
+    services_demonstrated: z.array(z.string().max(100)).max(12).optional(),
     display_order: z.number().int().min(0).default(0),
   }).parse(d))
   .handler(async ({ data }) => {
@@ -283,15 +288,97 @@ export const adminAddGalleryImage = createServerFn({ method: "POST" })
       .limit(1);
     if (lookupError) throw new Error(lookupError.message);
     if (duplicate?.length) throw new Error("This exact image has already been uploaded. Choose a different photo.");
-    const { token } = data;
+    const title = (data.event_title ?? "").trim();
+    const description = (data.event_description ?? "").trim();
+    let similarityReview = false;
+    if (data.visual_hash) {
+      const { data: candidates, error: hashError } = await supabaseAdmin.from("gallery_images").select("visual_hash").not("visual_hash", "is", null).limit(1000);
+      if (hashError) throw new Error(hashError.message);
+      const bits = (hex: string) => hex.split("").reduce((sum, digit) => sum + Number(digit).toString(2).replace(/0/g, "").length, 0);
+      const distance = (a: string, b: string) => bits((BigInt("0x" + a) ^ BigInt("0x" + b)).toString(16).padStart(16, "0"));
+      similarityReview = (candidates ?? []).some((row) => row.visual_hash && distance(data.visual_hash!, row.visual_hash) <= 6);
+    }
+    if (title && description.length < 120) throw new Error("Add at least 120 characters describing the actual ushering work before publishing this portfolio page.");
+    const slug = title && description.length >= 120
+      ? title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
+      : null;
     const { error } = await supabaseAdmin.from("gallery_images").insert({
       category: data.category,
       image_url: data.image_url,
       caption: data.caption,
+      alt_text: data.alt_text,
+      visual_hash: data.visual_hash ?? null,
+      similarity_review: similarityReview,
+      event_title: title || null,
+      event_slug: slug,
+      event_description: description || null,
+      services_demonstrated: data.services_demonstrated ?? [],
       display_order: data.display_order,
     });
     if (error) throw new Error(error.message);
     return { ok: true };
+  });
+
+export const adminUpdateGalleryImageMetadata = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({
+    token: z.string(),
+    id: z.string().uuid(),
+    category: z.string().min(1).max(100),
+    caption: z.string().max(300).optional().or(z.literal("")),
+    alt_text: z.string().max(300).optional().or(z.literal("")),
+    event_title: z.string().max(160).optional().or(z.literal("")),
+    event_description: z.string().max(5000).optional().or(z.literal("")),
+    services_demonstrated: z.array(z.string().max(100)).max(12).optional(),
+  }).parse(d))
+  .handler(async ({ data }) => {
+    const admin = await requireRole(data.token, ["media_content"]);
+    const title = (data.event_title ?? "").trim();
+    const description = (data.event_description ?? "").trim();
+    if (title && description.length < 120) {
+      throw new Error("Add at least 120 characters describing the actual ushering work before publishing this portfolio page.");
+    }
+    const slug = title && description.length >= 120
+      ? title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90)
+      : null;
+    const update = {
+      category: data.category,
+      caption: (data.caption ?? "").trim() || null,
+      alt_text: (data.alt_text ?? "").trim() || null,
+      event_title: title || null,
+      event_slug: slug,
+      event_description: description || null,
+      services_demonstrated: data.services_demonstrated ?? [],
+    };
+    const { error } = await supabaseAdmin.from("gallery_images").update(update).eq("id", data.id);
+    if (error) throw new Error(error.message);
+    await logAudit({ actor: admin.username, action: "gallery.metadata.update", entity: "gallery_image", entity_id: data.id, diff: update });
+    return { ok: true, event_slug: slug };
+  });
+
+export const adminBackfillGalleryImageVisualHash = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({
+    token: z.string(),
+    id: z.string().uuid(),
+    visual_hash: z.string().regex(/^[a-f0-9]{16}$/),
+  }).parse(d))
+  .handler(async ({ data }) => {
+    await requireRole(data.token, ["media_content"]);
+    const { data: candidates, error: lookupError } = await supabaseAdmin
+      .from("gallery_images")
+      .select("visual_hash")
+      .neq("id", data.id)
+      .not("visual_hash", "is", null)
+      .limit(1000);
+    if (lookupError) throw new Error(lookupError.message);
+    const bits = (hex: string) => hex.split("").reduce((sum, digit) => sum + Number(digit).toString(2).replace(/0/g, "").length, 0);
+    const distance = (a: string, b: string) => bits((BigInt("0x" + a) ^ BigInt("0x" + b)).toString(16).padStart(16, "0"));
+    const similarityReview = (candidates ?? []).some((row) => row.visual_hash && distance(data.visual_hash, row.visual_hash) <= 6);
+    const { error } = await supabaseAdmin.from("gallery_images")
+      .update({ visual_hash: data.visual_hash, similarity_review: similarityReview })
+      .eq("id", data.id)
+      .is("visual_hash", null);
+    if (error) throw new Error(error.message);
+    return { ok: true, similarity_review: similarityReview };
   });
 
 export const adminDeleteGalleryImage = createServerFn({ method: "POST" })

@@ -30,10 +30,15 @@ function Page() {
       <section className="gradient-navy py-14 text-primary-foreground">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-4xl font-bold sm:text-5xl">Frequently Asked Questions</h1>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-primary-foreground/80">Find answers about booking professional ushers, event requirements, pricing, guest reception, conference support and how to enquire about our services. Smart Ushering works around the date, venue and instructions provided by each customer.</p>
         </div>
       </section>
       <section className="bg-cream py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-7 rounded-xl border bg-white p-5">
+            <h2 className="font-display text-lg font-semibold text-navy">Before you request a quote</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">It helps to know your event type, expected guest numbers, requested date, event location and the duties you want the ushers to perform. You do not need every detail finalised to start a conversation; share what you know and our team can guide you through the next steps.</p>
+          </div>
           <Accordion type="single" collapsible className="space-y-3">
             {data.map((f) => (
               <AccordionItem key={f.id} value={f.id} className="rounded-xl border bg-white px-4">

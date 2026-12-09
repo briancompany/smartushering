@@ -49,6 +49,26 @@ function Page() {
             </article>
           ))}
         </div>
+          <div className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display text-2xl font-semibold text-navy">Explore our specialist ushering services</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Learn how our teams support different event formats, from wedding guest reception to conference registration and formal protocol assistance.</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["Wedding ushering", "/services/wedding-ushering", "Guest welcoming, seating guidance and ceremony support."],
+                ["Corporate event ushering", "/services/corporate-event-ushering", "Professional reception, attendee direction and event flow."],
+                ["Conference ushering", "/services/conference-ushering", "Delegate registration, session-room guidance and seating."],
+                ["Graduation ushering", "/services/graduation-ushering", "Guidance for graduates, families and invited guests."],
+                ["VIP and protocol ushering", "/services/vip-protocol-ushering", "Reserved seating, formal reception and protocol-led assistance."],
+                ["Brand activation ushering", "/services/brand-activation-ushering", "Visitor welcome, queue guidance and promotional event support."],
+              ].map(([title, href, description]) => (
+                <Link key={href} to={href as any} className="rounded-xl border bg-white p-5 transition-shadow hover:shadow-luxury">
+                  <h3 className="font-display text-lg font-semibold text-navy">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+                  <span className="mt-4 inline-block text-xs font-semibold text-navy">Explore service →</span>
+                </Link>
+              ))}
+            </div>
+          </div>
       </section>
     </PublicLayout>
   );
