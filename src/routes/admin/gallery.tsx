@@ -50,13 +50,16 @@ function Page() {
   const qc = useQueryClient();
   const add = useServerFn(adminAddGalleryImage);
   const del = useServerFn(adminDeleteGalleryImage);
-  const saveMetadata = useServerFn(adminUpdateGalleryImageMetadata);\n  const backfillHash = useServerFn(adminBackfillGalleryImageVisualHash);
+  const saveMetadata = useServerFn(adminUpdateGalleryImageMetadata);
+  const backfillHash = useServerFn(adminBackfillGalleryImageVisualHash);
   const { data } = useQuery({ queryKey: ["admin-gallery"], queryFn: async () => (await supabase.from("gallery_images").select("*").order("display_order", { ascending: false })).data ?? [] });
   const [form, setForm] = useState<Draft>({ category: CATEGORIES[0], caption: "", alt_text: "", event_title: "", event_description: "", services: "" });
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
-  const [savingId, setSavingId] = useState<string | null>(null);\n  const [scanning, setScanning] = useState(false);\n  const [scanProgress, setScanProgress] = useState("");
+  const [savingId, setSavingId] = useState<string | null>(null);
+  const [scanning, setScanning] = useState(false);
+  const [scanProgress, setScanProgress] = useState("");
 
   if (!token) return null;
   const uniqueImages = Array.from(new Map(((data ?? []) as GalleryRow[]).map((img) => [img.image_url, img])).values());
