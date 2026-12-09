@@ -95,6 +95,18 @@ export const Route = createFileRoute("/services/$slug")({
         { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: `${SITE_URL}/services/${params.slug}` }],
+      scripts: page ? [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: page.title,
+          description: page.description,
+          provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#business`, name: "Smart Ushering", url: SITE_URL },
+          areaServed: { "@type": "Country", name: "Kenya" },
+          serviceType: "Event ushering and guest management",
+        }),
+      }] : [],
     };
   },
   component: Page,
