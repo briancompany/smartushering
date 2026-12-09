@@ -5,6 +5,12 @@ import { SITE_URL } from "@/lib/site-config";
 const STATIC_PATHS = [
   "/",
   "/services",
+  "/services/wedding-ushering",
+  "/services/corporate-event-ushering",
+  "/services/conference-ushering",
+  "/services/graduation-ushering",
+  "/services/vip-protocol-ushering",
+  "/services/brand-activation-ushering",
   "/pricing",
   "/book",
   "/gallery",
