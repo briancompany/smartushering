@@ -5,8 +5,8 @@ import { PublicLayout } from "@/components/PublicLayout";
 
 const SERVICE_PAGES = {
   "wedding-ushering": {
-    title: "Wedding Ushering Services in Kenya",
-    description: "Professional wedding ushers help welcome guests, guide them to the right areas and support a smooth guest experience from arrival through the celebration.",
+    title: "Wedding Ushers in Nairobi & Kenya | Smart Ushering KE",
+    description: "Book professional wedding ushers in Nairobi and across Kenya for guest reception, seating guidance and ceremony-to-reception transitions. Request an affordable wedding ushering quotation based on your plans.",
     intro: "A wedding brings together guests who may be unfamiliar with the venue, seating arrangements or programme. A well-briefed ushering team gives guests a helpful point of contact and supports the couple, family and event organisers.",
     sections: [
       ["Welcoming and receiving guests", "Ushers can welcome arriving guests, offer directions and help them understand where to go next. A warm first interaction helps guests feel expected and supported."],
@@ -17,8 +17,8 @@ const SERVICE_PAGES = {
     questions: ["How many ushers should I book?", "Can ushers work at my chosen venue?", "What should I share when requesting a wedding ushering quote?"]
   },
   "corporate-event-ushering": {
-    title: "Corporate Event Ushering Services",
-    description: "Corporate event ushers support guest reception, attendee direction, registration and organised movement at business functions.",
+    title: "Corporate Event Ushers & Staffing in Kenya | Smart Ushering KE",
+    description: "Professional corporate event ushers in Nairobi and Kenya support business functions with guest reception, attendee direction, registration assistance and coordinated movement between event areas.",
     intro: "Corporate functions need a professional welcome and clear guest information. Ushers help attendees know where to register, where sessions are taking place and whom to approach for assistance.",
     sections: [
       ["Guest reception", "Ushers welcome attendees, provide directions and help create a consistent arrival experience for staff, clients, partners and invited guests."],
@@ -29,8 +29,8 @@ const SERVICE_PAGES = {
     questions: ["Can ushers assist with registration?", "Can you support a multi-session programme?", "What information is needed for a corporate quote?"]
   },
   "conference-ushering": {
-    title: "Conference Ushering and Guest Management",
-    description: "Conference ushers help attendees navigate registration, session rooms, seating and event facilities.",
+    title: "Conference Ushers & Registration Support in Nairobi | Smart Ushering KE",
+    description: "Conference ushering and registration support in Nairobi and across Kenya, helping delegates find check-in points, session rooms, seating and event facilities.",
     intro: "Conferences often involve several sessions, different attendee groups and a programme that changes throughout the day. Clear directions and a prepared ushering team help delegates move through the experience with less confusion.",
     sections: [
       ["Delegate arrival and registration", "Ushers can welcome delegates, point them to registration and explain where to collect event materials when these are provided by the organiser."],
@@ -41,8 +41,8 @@ const SERVICE_PAGES = {
     questions: ["Can ushers guide delegates between rooms?", "Can the team assist at registration?", "What details should conference organisers prepare?"]
   },
   "graduation-ushering": {
-    title: "Graduation Ceremony Ushering",
-    description: "Graduation ushers help graduates, families and invited guests find the right entrances, seating areas and ceremony facilities.",
+    title: "Graduation Event Ushers in Kenya | Smart Ushering KE",
+    description: "Graduation event ushers in Kenya help institutions welcome graduates, families and invited guests, guide seating groups and support orderly ceremony movement.",
     intro: "Graduation ceremonies bring together graduates, families, academic staff and invited guests. Clear guest direction is especially useful when different groups have separate arrival or seating arrangements.",
     sections: [
       ["Welcoming families and invited guests", "Ushers can welcome guests and direct them to the appropriate entrance, waiting area or seating section using the organiser's approved plan."],
@@ -53,8 +53,8 @@ const SERVICE_PAGES = {
     questions: ["Can ushers guide graduates and families separately?", "Can you support a large ceremony?", "What should an institution include in its brief?"]
   },
   "vip-protocol-ushering": {
-    title: "VIP and Protocol Ushering Services",
-    description: "VIP and protocol ushers provide organised reception, guest direction and discreet assistance in line with an event organiser's protocol briefing.",
+    title: "VIP Protocol & Guest Management Services in Kenya | Smart Ushering KE",
+    description: "VIP protocol services and guest management in Kenya, including formal guest reception, reserved seating guidance and discreet assistance aligned with the organiser's protocol brief.",
     intro: "Formal functions may involve invited dignitaries, reserved seating, protocol requirements and carefully planned guest movement. Ushers need clear instructions from the host or protocol lead before the event.",
     sections: [
       ["Receiving invited guests", "Ushers can welcome invited guests and direct them to the designated host, reception point or waiting area."],
@@ -65,8 +65,8 @@ const SERVICE_PAGES = {
     questions: ["Can you follow a host's seating and protocol plan?", "Who provides precedence instructions?", "What information is needed before the event?"]
   },
   "brand-activation-ushering": {
-    title: "Brand Activation and Promotional Event Ushers",
-    description: "Brand activation ushers support visitor welcome, queue guidance, guest information and organised movement around promotional experiences.",
+    title: "Brand Activation & Promotional Event Staff in Kenya | Smart Ushering KE",
+    description: "Brand activation staff in Kenya support visitor welcome, queue guidance and customer direction at product launches, exhibitions and promotional events.",
     intro: "A brand activation needs visitors to understand where to enter, how to participate and where to go next. Ushers can support the visitor journey while following the campaign team's instructions.",
     sections: [
       ["Visitor welcome and direction", "Ushers can welcome visitors, explain the basic flow provided by the campaign team and direct people to activity or information points."],
@@ -124,7 +124,7 @@ function Page() {
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
           <p className="text-base leading-8 text-foreground">{page.intro}</p>
           <div className="mt-8 grid gap-5">{page.sections.map(([heading, body]) => <section key={heading} className="rounded-xl border bg-white p-6"><h2 className="font-display text-xl font-semibold text-navy">{heading}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{body}</p></section>)}</div>
-          <section className="mt-10 rounded-2xl border bg-white p-6"><h2 className="font-display text-xl font-semibold text-navy">Common questions</h2><div className="mt-4 space-y-4">{page.questions.map((question) => <p key={question} className="border-b pb-3 text-sm text-foreground last:border-0">{question}</p>)}</div><p className="mt-2 text-xs text-muted-foreground">Contact our team with your requirements for a clear answer about your event.</p></section>
+          <section className="mt-10 rounded-2xl border bg-white p-6"><h2 className="font-display text-xl font-semibold text-navy">Planning questions</h2><div className="mt-4 space-y-4">{page.questions.map((question) => <p key={question} className="border-b pb-3 text-sm text-foreground last:border-0">{question}</p>)}</div><p className="mt-2 text-xs text-muted-foreground">For a tailored quotation, share your event date, location, expected attendance and the specific duties you need covered.</p></section>
           <div className="mt-8 flex flex-wrap gap-3"><a href={`https://wa.me/254112836281?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-sm font-semibold text-white"><MessageCircle className="h-4 w-4" /> Enquire on WhatsApp</a><Link to="/pricing" className="rounded-md border border-navy px-5 py-3 text-sm font-semibold text-navy">View pricing</Link><Link to="/book" className="rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white">Request a booking</Link></div>
         </div>
       </article>
