@@ -21,9 +21,9 @@ const homeQuery = queryOptions({
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Smart Ushering — Professional Ushering Services in Kenya" },
-      { name: "description", content: "Premium ushering, guest management and event support across Kenya. 30+ trained professionals for weddings, corporate events and VIP functions." },
-      { property: "og:title", content: "Smart Ushering — Premium Event Ushering in Kenya" },
+      { title: "Affordable & Professional Event Ushers in Nairobi, Kenya | Smart Ushering KE" },
+      { name: "description", content: "Affordable, reliable event ushering and guest management in Nairobi and across Kenya. Professional support for weddings, corporate functions, conferences and special events." },
+      { property: "og:title", content: "Affordable & Professional Event Ushering in Kenya | Smart Ushering KE" },
       { property: "og:description", content: "Every Guest Matters. Every Event Counts." },
     { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
@@ -50,10 +50,10 @@ function Home() {
               <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Est. 2024 · Nairobi, Kenya
             </div>
             <h1 className="mt-6 font-display text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
-              Professional Ushering Services for <span className="text-gold">Exceptional Events</span>
+              Affordable Event Ushering Services Without Compromising <span className="text-gold">Professionalism</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-primary-foreground/85">
-              Providing professional guest management, hospitality support, protocol assistance and event staffing services across Kenya.
+              Smart Ushering KE provides reliable, professional event ushers in Nairobi and across Kenya. From wedding guest reception to corporate event staffing, conference support and VIP guest management, we help your event run with confidence and care.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/book" className="rounded-md bg-gold px-6 py-3 text-sm font-semibold text-gold-foreground hover:opacity-90">Book Event</Link>
@@ -84,7 +84,7 @@ function Home() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">What We Do</p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">Premium Ushering, Tailored to Your Event</h2>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">Professional Event Ushers, Planned Around Your Event</h2>
             </div>
             <Link to="/services" className="hidden items-center gap-1 text-sm font-medium text-navy hover:text-gold sm:inline-flex">View all <ArrowRight className="h-4 w-4" /></Link>
           </div>
@@ -125,7 +125,7 @@ function Home() {
       <section className="gradient-navy py-16 text-primary-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-semibold sm:text-4xl">Ready to elevate your next event?</h2>
-          <p className="max-w-2xl text-primary-foreground/80">Our team is on standby across Kenya. Tell us about your event and we'll handle the rest.</p>
+          <p className="max-w-2xl text-primary-foreground/80">Tell us your event date, location, guest numbers and support needs. We will discuss a suitable ushering arrangement and quotation.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/book" className="rounded-md bg-gold px-6 py-3 text-sm font-semibold text-gold-foreground hover:opacity-90">Book an Event</Link>
             <Link to="/pricing" className="rounded-md border border-gold/40 px-6 py-3 text-sm font-semibold hover:bg-white/10">View Pricing</Link>
