@@ -20,7 +20,7 @@ const q = queryOptions({
 });
 
 export const Route = createFileRoute("/pricing")({
-  head: () => ({ meta: [{ title: "Pricing — Smart Ushering Kenya" }, { name: "description", content: "Transparent per-usher pricing for weddings, corporate and VIP events across Kenya." },
+  head: () => ({ meta: [{ title: "Event Ushering Packages & Prices in Kenya | Smart Ushering KE" }, { name: "description", content: "Explore Smart Ushering KE event ushering packages and per-usher rates for weddings, corporate events, conferences and VIP functions in Nairobi and across Kenya. Request a tailored quotation for your event." },
     { property: "og:title", content: "Pricing — Smart Ushering Kenya" },
     { property: "og:description", content: "Transparent per-usher pricing for weddings, corporate and VIP events across Kenya." },
     { property: "og:type", content: "website" },
@@ -41,9 +41,9 @@ function Page() {
       <section className="gradient-navy py-16 text-primary-foreground">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Pricing</p>
-          <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Simple, transparent rates</h1>
-          <p className="mt-4 text-primary-foreground/80">All prices are per usher per event.</p>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/75">Choose a package as a starting point. The final arrangement depends on the number of ushers requested, the responsibilities involved and the practical details of your event. Share your date, location and requirements when requesting a booking so we can confirm the relevant arrangements.</p>
+          <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Event Ushering Packages & Prices in Kenya</h1>
+          <p className="mt-4 text-primary-foreground/80">Clear per-usher rates to help you plan your event staffing budget.</p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/75">Compare the available packages below and use the displayed rates as a planning guide. Your final quotation is based on the number of ushers, hours or schedule required, event responsibilities, location and any special instructions. Share your event date, venue or location and requirements so we can confirm the appropriate arrangement.</p>
         </div>
       </section>
       <section className="bg-cream py-16">
@@ -67,11 +67,11 @@ function Page() {
           ))}
         </div>
         <div className="mx-auto mt-10 max-w-4xl rounded-2xl border bg-white p-6">
-          <h2 className="font-display text-lg font-semibold text-navy">What affects your ushering quote?</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">The package rate is shown per usher. Your event brief helps determine the team size and responsibilities: guest numbers, entrances, registration needs, seating arrangements, programme flow and any special protocol instructions. Transport arrangements are discussed according to the event location.</p>
+          <h2 className="font-display text-lg font-semibold text-navy">What determines the cost of hiring event ushers?</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Your quotation is prepared around the actual work involved, not just the guest count. Key considerations include the number of ushers required, event duration and schedule, guest reception points, registration or accreditation duties, seating and room guidance, programme transitions, VIP or protocol responsibilities and the event location. Transport is considered separately according to the location and agreed arrangements.</p>
         </div>
         <div className="mx-auto mt-12 max-w-4xl rounded-2xl border bg-white p-8">
-          <h3 className="font-display text-lg font-semibold text-navy">Additional Charges</h3>
+          <h3 className="font-display text-lg font-semibold text-navy">Other Event Arrangements</h3>
           <ul className="mt-3 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
             <li>• KES {data.transport} transport per usher within Nairobi (paid by host)</li>
             <li>• Outside Nairobi: transport agreed during booking (paid by host)</li>
@@ -82,7 +82,7 @@ function Page() {
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 px-4 sm:px-0 md:grid-cols-2">
           <div className="rounded-2xl border bg-white p-8 shadow-sm">
             <h3 className="font-display text-lg font-semibold text-navy">Download the rate card</h3>
-            <p className="mt-2 text-sm text-muted-foreground">A one-page PDF with all current packages, prices and charges. It always reflects our latest rates.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Review the current package rates and listed arrangements in one convenient PDF. The rate card is generated from the live package information shown on this page.</p>
             <button
               onClick={() => setShowRateCard(true)}
               className="mt-5 inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
@@ -120,8 +120,8 @@ function RateCardLeadForm() {
 
   return (
     <div className="rounded-2xl border bg-white p-8 shadow-sm">
-      <h3 className="font-display text-lg font-semibold text-navy">Get the rate card sent to you</h3>
-      <p className="mt-2 text-sm text-muted-foreground">Share your details and we'll WhatsApp or email the full rate card, including any special offers.</p>
+      <h3 className="font-display text-lg font-semibold text-navy">Request the current rate card</h3>
+      <p className="mt-2 text-sm text-muted-foreground">Leave your contact details if you would like our team to follow up with the current rate card or discuss an event quotation.</p>
       {sent ? (
         <p className="mt-4 rounded-md bg-gold/10 p-4 text-sm text-navy">Thank you! We'll reach out shortly with the rate card. You can also download it instantly from the button beside this form.</p>
       ) : (
