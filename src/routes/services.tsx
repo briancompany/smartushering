@@ -11,7 +11,7 @@ const q = queryOptions({
 });
 
 export const Route = createFileRoute("/services")({
-  head: () => ({ meta: [{ title: "Our Services — Smart Ushering Kenya" }, { name: "description", content: "Wedding ushering, corporate events, VIP guest management, conferences and more across Kenya." },
+  head: () => ({ meta: [{ title: "Event Ushering Services in Nairobi & Kenya | Smart Ushering KE" }, { name: "description", content: "Explore professional event ushering and guest support in Nairobi and across Kenya, including weddings, corporate functions, conferences, graduations, VIP protocol and brand activations." },
     { property: "og:title", content: "Our Services — Smart Ushering Kenya" },
     { property: "og:description", content: "Wedding ushering, corporate events, VIP guest management, conferences and more across Kenya." },
     { property: "og:type", content: "website" },
@@ -30,8 +30,8 @@ function Page() {
       <section className="gradient-navy py-16 text-primary-foreground">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Services</p>
-          <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Every event. Every guest. Every detail.</h1>
-          <p className="mt-4 max-w-2xl text-primary-foreground/80">From intimate weddings to high-profile state functions, we deliver professional ushering tailored to your occasion.</p>
+          <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Event Ushering Services for Different Occasions</h1>
+          <p className="mt-4 max-w-2xl text-primary-foreground/80">Choose the service that matches your event. Smart Ushering KE provides reliable guest reception, direction and event staffing support, with responsibilities agreed around your programme and venue.</p>
         </div>
       </section>
       <section className="bg-cream py-16">
@@ -51,7 +51,7 @@ function Page() {
         </div>
           <div className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-display text-2xl font-semibold text-navy">Explore our specialist ushering services</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Learn how our teams support different event formats, from wedding guest reception to conference registration and formal protocol assistance.</p>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Explore the dedicated service pages for details about the specific responsibilities and planning information relevant to each type of event.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 ["Wedding ushering", "/services/wedding-ushering", "Guest welcoming, seating guidance and ceremony support."],
